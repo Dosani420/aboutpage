@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Team | Admin{% endblock %}
+
+{% block content %}
+<section class="admin-container">
+    <h1>Manage Team Members</h1>
+
+    <!-- Add New Member Form -->
+    <div class="admin-form-card">
+        <h2>➕ Add New Member</h2>
+        <form method="POST" action="{% url 'add_member' %}" class="member-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <span class="form-error">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn">Add Member</button>
+        </form>
+    </div>
+
+    <!-- Existing Members Table -->
+    <div class="admin-table-card">
+        <h2>Current Team ({{ members.count }})</h2>
+        {% if members %}
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                            <tr>
+                                <td>
+                                    <img
+                                        src="{{ member.image }}"
+                                        alt="{{ member.name }}"
+                                        class="admin-avatar"
+                                        onerror="this.src='https://ui-avatars.com/api/?name={{ member.name|urlencode }}&background=10E888&color=05070A&size=40'"
+                                    >
+                                </td>
+                                <td>{{ member.name }}</td>
+                                <td>{{ member.get_role_display }}</td>
+                                <td class="action-btns">
+                                    <a href="{% url 'edit_member' member.pk %}" class="btn-edit">✏️ Edit</a>
+                                    <form method="POST" action="{% url 'delete_member' member.pk %}" style="display:inline;" onsubmit="return confirm('Delete {{ member.name }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-delete">❌ Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="no-members">No team members yet. Add one above!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
