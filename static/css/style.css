@@ -165,14 +165,22 @@ body.light-mode .navbar {
 /* ===== Scroll Animations ===== */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .animate-on-scroll.visible {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Staggered animation for team cards */
+.team-card.animate-on-scroll:nth-child(1) { transition-delay: 0.05s; }
+.team-card.animate-on-scroll:nth-child(2) { transition-delay: 0.15s; }
+.team-card.animate-on-scroll:nth-child(3) { transition-delay: 0.25s; }
+.team-card.animate-on-scroll:nth-child(4) { transition-delay: 0.35s; }
+.team-card.animate-on-scroll:nth-child(5) { transition-delay: 0.45s; }
+.team-card.animate-on-scroll:nth-child(6) { transition-delay: 0.55s; }
 
 /* ===== About Section ===== */
 .about-container {
@@ -271,7 +279,9 @@ body.light-mode .navbar {
 .skill-card:hover {
     transform: translateX(15px) scale(1.02);
     border-color: var(--accent-green);
-    box-shadow: 0 10px 30px rgba(16, 232, 136, 0.1);
+    box-shadow: 0 10px 30px rgba(16, 232, 136, 0.1),
+                inset 0 0 20px rgba(16, 232, 136, 0.03);
+    background: rgba(16, 232, 136, 0.04);
 }
 
 .skill-card:hover::before {
@@ -321,21 +331,25 @@ body.light-mode .navbar {
     display: flex;
     gap: 15px;
     margin-bottom: 40px;
-    max-width: 600px;
+    max-width: 650px;
     margin-left: auto;
     margin-right: auto;
+    padding: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
 }
 
 .search-input,
 .role-filter {
-    padding: 12px 20px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    padding: 14px 20px;
+    background: var(--bg-dark);
+    border: 1px solid transparent;
     border-radius: 10px;
     color: var(--text-main);
     font-size: 0.9rem;
     outline: none;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .search-input {
@@ -345,6 +359,7 @@ body.light-mode .navbar {
 .search-input:focus,
 .role-filter:focus {
     border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(16, 232, 136, 0.1);
 }
 
 .role-filter {
@@ -368,13 +383,34 @@ body.light-mode .navbar {
     border: 1px solid var(--card-border);
     border-radius: 20px;
     overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.team-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent 40%, var(--accent-green) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    overflow: visible;
 }
 
 .team-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--accent-green);
-    box-shadow: 0 20px 40px rgba(16, 232, 136, 0.1);
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(16, 232, 136, 0.12),
+                0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.team-card:hover::after {
+    opacity: 1;
 }
 
 .card-image {
@@ -397,12 +433,13 @@ body.light-mode .navbar {
 .card-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(8, 12, 23, 0.7);
+    background: linear-gradient(to top, rgba(8, 12, 23, 0.9) 0%, rgba(8, 12, 23, 0.4) 50%, transparent 100%);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
+    padding-bottom: 30px;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease;
 }
 
 .team-card:hover .card-overlay {
@@ -411,26 +448,29 @@ body.light-mode .navbar {
 
 .social-links {
     display: flex;
-    gap: 15px;
+    gap: 12px;
 }
 
 .social-links a {
-    width: 45px;
-    height: 45px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: var(--glass);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .social-links a:hover {
     background: var(--accent-green);
+    border-color: var(--accent-green);
     color: var(--bg-dark);
-    transform: translateY(-3px);
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(16, 232, 136, 0.4);
 }
 
 .card-info {
@@ -473,12 +513,29 @@ body.light-mode .navbar {
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.view-profile-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: var(--accent-green);
+    transition: height 0.3s ease;
+    z-index: -1;
 }
 
 .view-profile-btn:hover {
-    background: var(--accent-green);
     color: var(--bg-dark);
+}
+
+.view-profile-btn:hover::before {
+    height: 100%;
 }
 
 .no-members {
@@ -689,12 +746,34 @@ select.form-input {
     border: none;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
 }
 
 .btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(16, 232, 136, 0.3);
+    box-shadow: 0 12px 30px rgba(16, 232, 136, 0.35);
+    letter-spacing: 1.5px;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active {
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -810,6 +889,11 @@ select.form-input {
         flex-direction: column;
         gap: 15px;
     }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -835,24 +919,132 @@ select.form-input {
         display: flex;
     }
 
+    .navbar {
+        padding: 18px 6%;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .about-container {
+        margin-top: 100px;
+        padding: 0 4%;
+    }
+
     .about-text-side h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+
+    .team-section {
+        padding: 0 4%;
     }
 
     .team-header h2 {
-        font-size: 2rem;
+        font-size: 1.8rem;
+    }
+
+    .team-header p {
+        font-size: 0.95rem;
     }
 
     .search-filter-bar {
         flex-direction: column;
+        padding: 6px;
     }
 
     .team-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-image {
+        height: 240px;
+    }
+
+    .card-info {
+        padding: 18px;
+    }
+
+    .skill-card {
+        padding: 22px;
+    }
+
+    .skill-card h3 {
+        font-size: 1.2rem;
+    }
+
+    /* Modal mobile */
+    .modal-content {
+        max-width: 95%;
+        border-radius: 16px;
+    }
+
+    .modal-body {
+        padding: 30px 20px;
+    }
+
+    .modal-body img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .modal-info h2 {
+        font-size: 1.4rem;
     }
 
     .action-btns {
         flex-direction: column;
+    }
+
+    .admin-container {
+        margin-top: 90px;
+        padding: 0 4%;
+    }
+
+    .admin-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-form-card,
+    .admin-table-card {
+        padding: 20px;
+    }
+
+    /* Theme toggle - smaller on mobile */
+    .theme-toggle {
+        width: 42px;
+        height: 42px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-text-side h1 {
+        font-size: 1.8rem;
+    }
+
+    .mv-block {
+        padding: 15px;
+    }
+
+    .mv-block h3 {
+        font-size: 0.85rem;
+    }
+
+    .mv-block p {
+        font-size: 0.85rem;
+    }
+
+    .card-image {
+        height: 200px;
+    }
+
+    .team-header h2 {
+        font-size: 1.5rem;
     }
 }
 

@@ -20,13 +20,16 @@
             <ul class="nav-links">
                 <li><a href="{% url 'about' %}">About</a></li>
                 {% if user.is_authenticated %}
-                    <li><a href="{% url 'manage_team' %}">Manage Team</a></li>
+                    <li><a href="{% url 'manage_team' %}">Manage</a></li>
+                    <li><a href="/admin/" class="nav-admin-btn">Admin Panel</a></li>
                     <li>
                         <form method="POST" action="{% url 'logout' %}" style="display:inline;">
                             {% csrf_token %}
                             <button type="submit" class="nav-logout-btn">Logout</button>
                         </form>
                     </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
                 {% endif %}
             </ul>
             <button class="hamburger" aria-label="Toggle menu">
